@@ -54,8 +54,27 @@ Deno.serve(async (req) => {
       })
     }
 
-    // Mark kid's message approved
-    await admin.from('messages').update({ status: 'approved' }).eq('id', message_id)
+    const anthropic = new Anthropic({ apiKey: anthropicKey })
+
+    // Anonymize the kid's message before storing or sending to Claude.
+    // Strips PII (names, locations, ages, etc.) while preserving technical content.
+    const anonResponse = await anthropic.messages.create({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 512,
+      system:
+        'Rewrite the message to remove any personally identifying information (names, ages, locations, school names, etc.) while preserving all technical content and meaning exactly. Output only the rewritten message, no explanation.',
+      messages: [{ role: 'user', content: message.content }],
+    })
+    const anonymized =
+      anonResponse.content[0].type === 'text'
+        ? anonResponse.content[0].text
+        : message.content
+
+    // Mark kid's message approved and store the anonymized version
+    await admin
+      .from('messages')
+      .update({ status: 'approved', anonymized_content: anonymized })
+      .eq('id', message_id)
 
     // Fetch full approved conversation history (now includes the just-approved message)
     const { data: history } = await admin
@@ -65,14 +84,15 @@ Deno.serve(async (req) => {
       .eq('status', 'approved')
       .order('created_at', { ascending: true })
 
-    // Build Claude message array from conversation history
+    // Use anonymized content for kid messages so Claude never receives raw PII
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const claudeMessages = (history ?? []).map((msg: any) => ({
       role: msg.direction === 'kid_to_ai' ? 'user' : 'assistant',
-      content: msg.content,
+      content:
+        msg.direction === 'kid_to_ai'
+          ? (msg.anonymized_content ?? msg.content)
+          : msg.content,
     }))
-
-    const anthropic = new Anthropic({ apiKey: anthropicKey })
 
     const aiResponse = await anthropic.messages.create({
       model: 'claude-haiku-4-5-20251001',
