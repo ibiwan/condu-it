@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #eef2ff;
+  height: 100dvh;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+}
+
+.chat-header {
+  padding: 16px 20px;
+  background: #4f46e5;
+  color: #fff;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.chat-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.header-note {
+  font-size: 0.72rem;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-hint {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.bubble.kid_to_ai {
+  align-self: flex-end;
+  background: #4f46e5;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.ai_to_kid {
+  align-self: flex-start;
+  background: #f3f4f6;
+  color: #111827;
+  border-bottom-left-radius: 4px;
+}
+
+.bubble.pending {
+  opacity: 0.65;
+}
+
+.bubble.rejected {
+  opacity: 0.4;
+}
+
+.status-note {
+  font-size: 0.68rem;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.status-note.rejected {
+  color: #fca5a5;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input-row input:focus {
+  border-color: #4f46e5;
+}
+
+.input-row input:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+}
+
+.input-row button {
+  padding: 10px 20px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.input-row button:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.input-row button:disabled {
+  background: #a5b4fc;
+  cursor: default;
+}
