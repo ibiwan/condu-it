@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 1024,
       system:
-        'You are a helpful, friendly assistant chatting with a child. Keep all responses age-appropriate, safe, positive, and educational. Be warm and encouraging.',
+        'You are a helpful technical assistant. Explain concepts clearly and build on what the user already knows, introducing new ideas incrementally rather than all at once.',
       messages: claudeMessages,
     })
 
