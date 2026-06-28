@@ -1,0 +1,8 @@
+{
+  "name": "condu-it",
+  "private": true,
+  "scripts": {
+    "dev:kid": "npm --prefix kid-ui run dev",
+    "dev:parent": "npm --prefix parent-ui run dev"
+  }
+}
